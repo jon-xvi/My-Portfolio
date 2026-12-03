@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.cal.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://app.cal.com; media-src 'self'; connect-src 'self' https://app.cal.com; frame-src https://app.cal.com https://cal.com; base-uri 'self'; form-action 'none'">
 <meta name="color-scheme" content="dark light">
 <title>UI Shots, John Erizu</title>
 <meta name="description" content="A wall of UI shots by John Erizu: apps, websites and motion. Drag or scroll to look around.">
@@ -16,11 +16,11 @@
 <meta property="og:image" content="https://johnerizu.vercel.app/artifacts/site/shots/phone-wood.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="480x480" href="/artifacts/Images/Frame%202147224294.png">
-<script>(function(){var d=document.documentElement;try{if(localStorage.getItem('je-theme')==='light')d.classList.add('t-light');}catch(e){}try{var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&!sessionStorage.getItem('je-intro'))d.classList.add('intro');}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;try{if(localStorage.getItem('je-theme')==='light')d.classList.add('t-light');}catch(e){}try{var n=navigator,c=n.connection,lite=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(c&&c.saveData);if(lite)d.classList.add('lite');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&!lite&&!sessionStorage.getItem('je-intro'))d.classList.add('intro');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <style>
 .tile img,.tile video{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img,.tile:hover video{transform:scale(1.035)}
@@ -29,8 +29,8 @@
 @media (prefers-reduced-motion: reduce){.tile img,.tile video{transition:none}}
 </style>
 <script src="/vendor/gsap.min.js" defer></script>
-<script src="/assets/site.js?v=1" defer></script>
-<script src="/assets/shots.js?v=1" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/shots.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -64,7 +64,7 @@
 
 <div style="position: absolute; left: 20px; bottom: 20px; z-index: 20; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--nav); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); pointer-events: none">
 <h1 style="margin: 0; font-size: 14px; font-weight: 500">UI Shots</h1>
-<p style="margin: 0; font-size: 13px; color: var(--muted)">Drag or scroll to look around. Select a shot to enlarge it.</p>
+<p style="margin: 0; font-size: 13px; color: var(--muted)">Drag or scroll to look around. Select a shot to enlarge it.</p> <a href="/privacy/" style="pointer-events: auto; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px">Privacy</a>
 </div>
 
 <div id="shots-lightbox" hidden>

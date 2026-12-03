@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.cal.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://app.cal.com; media-src 'self'; connect-src 'self' https://app.cal.com; frame-src https://app.cal.com https://cal.com; base-uri 'self'; form-action 'none'">
 <meta name="color-scheme" content="dark light">
 <title>About John Erizu</title>
 <meta name="description" content="About John Erizu, a product designer based in Abuja, Nigeria.">
@@ -16,13 +16,13 @@
 <meta property="og:image" content="https://johnerizu.vercel.app/artifacts/Snapchat-1626232021.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="480x480" href="/artifacts/Images/Frame%202147224294.png">
-<script>(function(){var d=document.documentElement;try{if(localStorage.getItem('je-theme')==='light')d.classList.add('t-light');}catch(e){}try{var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&!sessionStorage.getItem('je-intro'))d.classList.add('intro');}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;try{if(localStorage.getItem('je-theme')==='light')d.classList.add('t-light');}catch(e){}try{var n=navigator,c=n.connection,lite=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(c&&c.saveData);if(lite)d.classList.add('lite');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&!lite&&!sessionStorage.getItem('je-intro'))d.classList.add('intro');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <script src="/vendor/gsap.min.js" defer></script>
-<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
 
 <main id="main" tabindex="-1" id="main" tabindex="-1"><article style="display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; padding: 112px 20px 120px">
 <h1 style="margin: 0; font-size: 14px; font-weight: 500; color: var(--muted)">About John</h1>
-<img width="1052" height="1285" src="/artifacts/Snapchat-1626232021.jpg" alt="Portrait of John Erizu" style="display: block; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 8px">
+<img width="640" height="782" src="/artifacts/site/home/portrait-640.webp" alt="Portrait of John Erizu" style="display: block; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 8px">
 <div style="display: flex; flex-direction: column; gap: 24px; font-size: 17px; line-height: 1.75; color: var(--body)">
 <p style="margin: 0">Hi, I’m John, a product designer based in Abuja, Nigeria. For over four years, I’ve been turning ideas into digital products, figuring out what people need, how things should work, and how to make them easier to use.</p>
 <p style="margin: 0">I enjoy the messy part of building products: asking questions, challenging assumptions, exploring ideas, and finding practical solutions to problems worth solving.</p>
@@ -58,7 +58,7 @@
 </div>
 </article></main>
 
-<div style="position: sticky; bottom: 0; z-index: 20; height: 0">
+<div class="edge-blur" style="position: sticky; bottom: 0; z-index: 20; height: 0">
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; pointer-events: none">
 <div style="position: absolute; inset: 0; backdrop-filter: blur(0.5px); -webkit-backdrop-filter: blur(0.5px); mask-image: linear-gradient(to bottom, transparent 0%, black 12.5%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12.5%)"></div>
 <div style="position: absolute; inset: 0; backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask-image: linear-gradient(to bottom, transparent 12.5%, black 25%); -webkit-mask-image: linear-gradient(to bottom, transparent 12.5%, black 25%)"></div>
@@ -81,7 +81,7 @@
 <div style="display: flex; flex-direction: column"><a href="https://www.linkedin.com/in/john-erizu/" style="display: flex; align-items: center; min-height: 44px">LinkedIn ↗</a><a href="https://www.behance.net/Jon_XVI" style="display: flex; align-items: center; min-height: 44px">Behance ↗</a><a href="https://x.com/_JonXVI" style="display: flex; align-items: center; min-height: 44px">X ↗</a><a href="https://medium.com/@johnerizu" style="display: flex; align-items: center; min-height: 44px">Medium ↗</a></div>
 </div>
 </div>
-<span style="font-size: 13px; color: var(--muted)">© 2026 John Erizu</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--muted)"><span>© 2026 John Erizu</span><a href="/privacy/" style="color: var(--muted); text-decoration: underline; text-underline-offset: 3px">Privacy</a><span>Booking a call opens Cal.com, which collects your name and email.</span></div>
 </footer>
 </div>
 </body>

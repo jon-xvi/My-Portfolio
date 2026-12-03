@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.cal.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://app.cal.com; media-src 'self'; connect-src 'self' https://app.cal.com; frame-src https://app.cal.com https://cal.com; base-uri 'self'; form-action 'none'">
 <meta name="color-scheme" content="dark light">
 <title>MailDrip, a case study by John Erizu</title>
 <meta name="description" content="A redesign of MailDrip's opt-in forms, from a page builder to a simple flow that starts with the user's goal.">
@@ -16,11 +16,11 @@
 <meta property="og:image" content="https://johnerizu.vercel.app/artifacts/site/maildrip/cover-poster.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="480x480" href="/artifacts/Images/Frame%202147224294.png">
-<script>(function(){var d=document.documentElement;try{if(localStorage.getItem('je-theme')==='light')d.classList.add('t-light');}catch(e){}try{var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&!sessionStorage.getItem('je-intro'))d.classList.add('intro');}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;try{if(localStorage.getItem('je-theme')==='light')d.classList.add('t-light');}catch(e){}try{var n=navigator,c=n.connection,lite=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(c&&c.saveData);if(lite)d.classList.add('lite');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&!lite&&!sessionStorage.getItem('je-intro'))d.classList.add('intro');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <style>
 .shell{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,760px) minmax(0,1fr);column-gap:32px}
 .toc{position:sticky;top:104px}
@@ -29,7 +29,7 @@
 @media (max-width: 900px){.shell{grid-template-columns:minmax(0,1fr)}.toc{position:static}.toc-list{flex-direction:row!important;flex-wrap:wrap;column-gap:16px!important}.two,.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="/vendor/gsap.min.js" defer></script>
-<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -164,7 +164,7 @@
 </main>
 </div>
 
-<div style="position: sticky; bottom: 0; z-index: 20; height: 0">
+<div class="edge-blur" style="position: sticky; bottom: 0; z-index: 20; height: 0">
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; pointer-events: none">
 <div style="position: absolute; inset: 0; backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask-image: linear-gradient(to bottom, transparent 0%, black 33%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 33%)"></div>
 <div style="position: absolute; inset: 0; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); mask-image: linear-gradient(to bottom, transparent 33%, black 66%); -webkit-mask-image: linear-gradient(to bottom, transparent 33%, black 66%)"></div>
@@ -183,7 +183,7 @@
 <div style="display: flex; flex-direction: column"><a href="https://www.linkedin.com/in/john-erizu/" style="display: flex; align-items: center; min-height: 44px">LinkedIn ↗</a><a href="https://www.behance.net/Jon_XVI" style="display: flex; align-items: center; min-height: 44px">Behance ↗</a><a href="https://x.com/_JonXVI" style="display: flex; align-items: center; min-height: 44px">X ↗</a><a href="https://medium.com/@johnerizu" style="display: flex; align-items: center; min-height: 44px">Medium ↗</a></div>
 </div>
 </div>
-<span style="font-size: 13px; color: var(--muted)">© 2026 John Erizu</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--muted)"><span>© 2026 John Erizu</span><a href="/privacy/" style="color: var(--muted); text-decoration: underline; text-underline-offset: 3px">Privacy</a><span>Booking a call opens Cal.com, which collects your name and email.</span></div>
 </footer>
 </div>
 </body>

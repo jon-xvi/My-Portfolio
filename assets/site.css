@@ -24,9 +24,11 @@ html.t-light .sc-isDark,html:not(.t-light) .sc-isLight{display:none}
 .vid-toggle{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:rgba(10,10,11,0.7);color:#fff;cursor:pointer}
 .vid-toggle:hover{background:rgba(10,10,11,0.85)}
 
+/* Home: the moving strip keeps each shot at its design size (3:2, height set inline). */
+[data-marquee] img{width:auto;max-width:none}
+
 /* Home: each work card is one link (stretched over the card), with the pause button above it. */
-.work-card{color:var(--text)}
-.work-card:hover{color:var(--link)}
+.work-card,.work-card:hover{color:var(--text)}
 .card-link::after{content:"";position:absolute;inset:0;z-index:1}
 .card-link:focus-visible{outline:none}
 .card-link:focus-visible::after{outline:2px solid var(--link);outline-offset:4px;border-radius:14px}
@@ -43,3 +45,8 @@ html.intro .intro-overlay{position:fixed;inset:0;z-index:200;display:flex;flex-d
 @keyframes je-wee1{0%{transform:translateX(-10em) rotate(0deg)}100%{transform:translateX(7em) rotate(180deg)}}
 @keyframes je-wee2{0%{transform:translateX(-8em) rotate(0deg)}100%{transform:translateX(8em) rotate(180deg)}}
 @media (prefers-reduced-motion: reduce){html.intro .intro-overlay{display:none}.je-goo::before,.je-goo::after{animation:none}}
+
+/* Lite mode (set in the head for low-memory devices or Data Saver): skip the costly blur effects. */
+html.lite .edge-blur>div>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .edge-blur>div{background:linear-gradient(to bottom,transparent,var(--bg))}
+html.lite .nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)!important}

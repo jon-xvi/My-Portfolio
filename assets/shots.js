@@ -8,20 +8,22 @@
   var root = view && view.closest('.page');
   if (!view || !plane) return;
   var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // On low-end devices (see the head script) the tiles show still posters; videos play in the lightbox.
+  var still = calm || document.documentElement.classList.contains('lite');
   var g = window.gsap;
   var B = '/artifacts/site/shots/';
   var items = [
     { src: B + 'phone-wood.webp', thumb: B + 'phone-wood-sm.webp', ar: 0.667, alt: 'Savings app Save screen on an iPhone resting on wood' },
-    { src: B + 'save.gif', ar: 1, alt: 'Animated onboarding screen: Save' },
+    { src: B + 'save.mp4', poster: B + 'save-poster.webp', ar: 1, video: true, alt: 'Animated onboarding screen: Save' },
     { src: B + 'wallet-home.webp', thumb: B + 'wallet-home-sm.webp', ar: 0.953, alt: 'Wallet app home with a 500,000 naira balance' },
-    { src: B + 'lumera.mp4', poster: B + 'lumera-poster.webp', ar: 0.5625, video: true, alt: 'Lumera website hero, The Future Thinks Differently, in motion' },
+    { src: B + 'lumera.mp4', thumb: B + 'lumera-sm.mp4', poster: B + 'lumera-poster.webp', ar: 0.5625, video: true, alt: 'Lumera website hero, The Future Thinks Differently, in motion' },
     { src: B + 'analytics.webp', thumb: B + 'analytics-sm.webp', ar: 0.666, alt: 'Analytics screen with a spending ring chart, on a phone among tennis balls' },
-    { src: B + 'invest.gif', ar: 1, alt: 'Animated onboarding screen: Invest' },
+    { src: B + 'invest.mp4', poster: B + 'invest-poster.webp', ar: 1, video: true, alt: 'Animated onboarding screen: Invest' },
     { src: B + 'skincare.webp', thumb: B + 'skincare-sm.webp', ar: 0.737, alt: 'Skincare store landing page: Made for Skin That Turns Heads' },
     { src: B + 'wallet-receipt.webp', thumb: B + 'wallet-receipt-sm.webp', ar: 0.953, alt: 'Wallet app receipt: transaction successful' },
-    { src: B + 'furniture.mp4', poster: B + 'furniture-poster.webp', ar: 0.5625, video: true, alt: 'Furniture store product page for a lounge chair, in motion' },
+    { src: B + 'furniture.mp4', thumb: B + 'furniture-sm.mp4', poster: B + 'furniture-poster.webp', ar: 0.5625, video: true, alt: 'Furniture store product page for a lounge chair, in motion' },
     { src: B + 'invoice.webp', thumb: B + 'invoice-sm.webp', ar: 0.75, alt: 'Invoice screen on a phone held in a hand' },
-    { src: B + 'grow.gif', ar: 1, alt: 'Animated onboarding screen: Grow' }
+    { src: B + 'grow.mp4', poster: B + 'grow-poster.webp', ar: 1, video: true, alt: 'Animated onboarding screen: Grow' }
   ];
 
   function build(vw, vh) {
@@ -55,7 +57,7 @@
   var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting && !calm) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      if (e.isIntersecting && !still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     });
   }, { root: view, threshold: 0.2 }) : null;
 
@@ -82,7 +84,7 @@
         if (it.video) {
           m = document.createElement('video');
           m.muted = true; m.loop = true; m.playsInline = true; m.preload = main ? 'metadata' : 'none';
-          m.poster = it.poster; m.src = it.src;
+          m.poster = it.poster; m.src = it.thumb || it.src;
           m.setAttribute('aria-hidden', 'true');
         } else {
           m = document.createElement('img');

@@ -93,11 +93,17 @@
         btn.setAttribute('aria-label', held ? 'Play the moving shots' : 'Pause the moving shots');
         if (held) tween.pause(); else tween.play();
       });
-      var hover = function (on) { if (!held) { if (on) tween.pause(); else tween.play(); } };
+      var hover = function (on) { if (!held && !off) { if (on) tween.pause(); else tween.play(); } };
       track.addEventListener('mouseenter', function () { hover(true); });
       track.addEventListener('mouseleave', function () { hover(false); });
       box.appendChild(btn);
-      return function () { btn.remove(); box.classList.remove('is-paused'); };
+      var off = false;
+      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+        off = !es[0].isIntersecting;
+        if (off) tween.pause(); else if (!held) tween.play();
+      }) : null;
+      if (io) io.observe(box);
+      return function () { if (io) io.disconnect(); btn.remove(); box.classList.remove('is-paused'); };
     });
   }
 
@@ -113,9 +119,52 @@
       try { sessionStorage.setItem('je-intro', '1'); } catch (e) {}
       setTimeout(function () {
         if (g && el) g.to(el, { autoAlpha: 0, duration: 0.5, ease: 'power2.out', onComplete: finish }); else finish();
-      }, Math.max(0, 1100 - (Date.now() - start)));
+      }, Math.max(0, 900 - (Date.now() - start)));
     };
-    if (document.readyState === 'complete') done(); else window.addEventListener('load', done, { once: true });
-    setTimeout(done, 3000);
+    var first = document.querySelector('main img');
+    var ready = [document.fonts && document.fonts.ready, first && first.decode ? first.decode().catch(function () {}) : null].filter(Boolean);
+    Promise.all(ready).then(done, done);
+    setTimeout(done, 2500);
   }
+
+  // Book a call: Cal.com's booking window opens over the page. Its script loads only when a
+  // visitor asks to book, so nothing from Cal.com runs before then. Without JavaScript, or if
+  // Cal.com cannot load, the link still opens the booking page.
+  var CAL = 'https://cal.com/john-erizu/30min';
+  var calScript = 'https://app.cal.com/embed/embed.js';
+  function calReady() {
+    if (window.Cal && window.Cal.ns && window.Cal.ns['30min']) return;
+    (function (C, A, L) {
+      var p = function (a, ar) { a.q.push(ar); };
+      var doc = C.document;
+      C.Cal = C.Cal || function () {
+        var cal = C.Cal, ar = arguments;
+        if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; doc.head.appendChild(doc.createElement('script')).src = A; cal.loaded = true; }
+        if (ar[0] === L) {
+          var api = function () { p(api, arguments); };
+          var namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, calScript, 'init');
+    window.Cal('init', '30min', { origin: 'https://app.cal.com' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="' + CAL + '"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    calReady();
+    var s = document.querySelector('script[src="' + calScript + '"]');
+    if (s && !s.dataset.watched) {
+      s.dataset.watched = '1';
+      s.addEventListener('error', function () { window.location.href = CAL; });
+    }
+    var theme = d.classList.contains('t-light') ? 'light' : 'dark';
+    var cal = window.Cal.ns['30min'];
+    cal('ui', { theme: theme, hideEventTypeDetails: false, layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#0B63CE' }, dark: { 'cal-brand': '#2E90FF' } } });
+    cal('modal', { calLink: 'john-erizu/30min', config: { layout: 'month_view', theme: theme } });
+  });
 })();
