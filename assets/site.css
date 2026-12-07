@@ -50,3 +50,18 @@ html.intro .intro-overlay{position:fixed;inset:0;z-index:200;display:flex;flex-d
 html.lite .edge-blur>div>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.lite .edge-blur>div{background:linear-gradient(to bottom,transparent,var(--bg))}
 html.lite .nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)!important}
+
+/* Articles shown as books. Plain CSS version of the Book component. */
+.books{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 40px}
+.book-link{--book-width:196px;--book-depth:20px;display:flex;flex-direction:column;gap:18px;width:var(--book-width)}
+.book-stage{display:block;perspective:900px}
+.book{position:relative;display:block;width:var(--book-width);aspect-ratio:49/60;transform-style:preserve-3d}
+.book-cover{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:4px 6px 6px 4px;background:#F5F5F4;box-shadow:0 1.8px 3.6px rgba(0,0,0,.05),0 10.8px 21.6px rgba(0,0,0,.18),inset 0 -.9px 0 rgba(0,0,0,.1),inset 0 1.8px 1.8px rgba(255,255,255,.1),inset 3.6px 0 3.6px rgba(0,0,0,.1)}
+.book-cover::after{content:"";position:absolute;top:0;bottom:0;left:0;width:8.2%;mix-blend-mode:overlay;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0) 12%,rgba(255,255,255,.25) 29.25%,rgba(255,255,255,0) 50.5%,rgba(255,255,255,0) 75.25%,rgba(255,255,255,.25) 91%,rgba(255,255,255,0)),linear-gradient(90deg,rgba(0,0,0,.03),rgba(0,0,0,.1) 12%,transparent 30%,rgba(0,0,0,.02) 50%,rgba(0,0,0,.2) 73.5%,rgba(0,0,0,.5) 75.25%,rgba(0,0,0,.15) 85.25%,transparent)}
+.book-art{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--book-color);color:#fff}
+.book-art svg{width:64px;height:64px;max-height:70%}
+.book-title{display:block;padding:12px 12px 14px 24px;color:#18181B;font-size:13.5px;font-weight:600;line-height:1.32;letter-spacing:-0.01em;text-wrap:balance}
+.book-pages{position:absolute;top:3px;left:0;width:calc(var(--book-depth) - 2px);height:calc(100% - 6px);background:repeating-linear-gradient(90deg,#fff,#efefef 1px,#fff 3px,#9a9a9a 0);transform:translateX(calc(var(--book-width) - var(--book-depth)/2 - 3px)) rotateY(90deg) translateX(calc(var(--book-depth)/2))}
+.book-back{position:absolute;inset:0;border-radius:6px 4px 4px 6px;background:var(--book-color);transform:translateZ(calc(-1 * var(--book-depth)))}
+.book-meta{font-size:13px;color:var(--muted);text-align:center}
+.book-link:hover,.book-link:hover .book-meta{color:var(--text)}

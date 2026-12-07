@@ -81,6 +81,22 @@
     show();
   });
 
+  // Article books: the cover turns a little under the pointer or keyboard focus.
+  if (g) g.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+    var offs = Array.prototype.map.call(document.querySelectorAll('.book-link'), function (link) {
+      var book = link.querySelector('.book');
+      function turn(on) {
+        g.to(book, { rotationY: on ? -20 : 0, scale: on ? 1.066 : 1, x: on ? -8 : 0, duration: 0.5, ease: 'power2.out', overwrite: true });
+      }
+      var open = function () { turn(true); };
+      var shut = function () { turn(false); };
+      var events = [['pointerenter', open], ['pointerleave', shut], ['focus', open], ['blur', shut]];
+      events.forEach(function (e) { link.addEventListener(e[0], e[1]); });
+      return function () { events.forEach(function (e) { link.removeEventListener(e[0], e[1]); }); };
+    });
+    return function () { offs.forEach(function (off) { off(); }); };
+  });
+
   // Case study contents: mark the section being read.
   var dots = Array.prototype.slice.call(document.querySelectorAll('[data-dot]'));
   if (dots.length) {
