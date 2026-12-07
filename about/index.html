@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=2">
 <script src="/vendor/gsap.min.js" defer></script>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,9 +47,12 @@
 </nav>
 </div>
 
-<main id="main" tabindex="-1" id="main" tabindex="-1"><article style="display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; padding: 112px 20px 120px">
+<main id="main" tabindex="-1"><article style="display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; padding: 112px 20px 120px">
 <h1 style="margin: 0; font-size: 14px; font-weight: 500; color: var(--muted)">About John</h1>
-<img width="640" height="782" src="/artifacts/site/home/portrait-640.webp" alt="Portrait of John Erizu" style="display: block; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 8px">
+<figure class="street" data-gif="/artifacts/site/about/street-1280.gif" data-gif-small="/artifacts/site/about/street-720.gif" style="position: relative; left: 50%; transform: translateX(-50%); width: min(960px, calc(100vw - 32px)); margin: 0">
+<img fetchpriority="high" width="1280" height="720" src="/artifacts/site/about/street-still-1280.webp" srcset="/artifacts/site/about/street-still-720.webp 720w, /artifacts/site/about/street-still-1280.webp 1280w" sizes="(max-width: 992px) calc(100vw - 32px), 960px" alt="Illustration of a man wearing headphones walking across a city street" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px">
+<button type="button" class="vid-toggle" data-gif-toggle hidden style="top: 12px; bottom: auto" aria-label="Pause the animation"><span class="sc-heroPlaying"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></span><span class="sc-heroPaused"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></span></button>
+</figure>
 <div style="display: flex; flex-direction: column; gap: 24px; font-size: 17px; line-height: 1.75; color: var(--body)">
 <p style="margin: 0">Hi, I’m John, a product designer based in Abuja, Nigeria. For over four years, I’ve been turning ideas into digital products, figuring out what people need, how things should work, and how to make them easier to use.</p>
 <p style="margin: 0">I enjoy the messy part of building products: asking questions, challenging assumptions, exploring ideas, and finding practical solutions to problems worth solving.</p>
@@ -81,7 +84,7 @@
 <div style="display: flex; flex-direction: column"><a href="https://www.linkedin.com/in/john-erizu/" style="display: flex; align-items: center; min-height: 44px">LinkedIn ↗</a><a href="https://www.behance.net/Jon_XVI" style="display: flex; align-items: center; min-height: 44px">Behance ↗</a><a href="https://x.com/_JonXVI" style="display: flex; align-items: center; min-height: 44px">X ↗</a><a href="https://medium.com/@johnerizu" style="display: flex; align-items: center; min-height: 44px">Medium ↗</a></div>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--muted)"><span>© 2026 John Erizu</span><a href="/privacy/" style="color: var(--muted); text-decoration: underline; text-underline-offset: 3px">Privacy</a><span>Booking a call opens Cal.com, which collects your name and email.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--muted)"><span>© 2026 John Erizu</span><span>Booking a call opens Cal.com, which collects your name and email.</span></div>
 </footer>
 </div>
 </body>

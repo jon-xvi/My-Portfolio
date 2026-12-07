@@ -52,6 +52,35 @@
     if (seen) seen.observe(v); else if (!calm) play(v, w);
   });
 
+  // Animated illustration: the still frame shows first, the GIF replaces it once loaded.
+  // It stays still with reduced motion or in lite mode until the play button is pressed.
+  document.querySelectorAll('[data-gif]').forEach(function (w) {
+    var img = w.querySelector('img');
+    var b = w.querySelector('[data-gif-toggle]');
+    var still = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset') };
+    var wanted = !calm && !d.classList.contains('lite');
+    function show() {
+      w.classList.toggle('is-paused', !wanted);
+      b.setAttribute('aria-label', wanted ? 'Pause the animation' : 'Play the animation');
+      if (!wanted) {
+        img.srcset = still.srcset;
+        img.src = still.src;
+        return;
+      }
+      var gif = window.matchMedia('(max-width: 700px)').matches ? w.dataset.gifSmall : w.dataset.gif;
+      var next = new Image();
+      next.onload = function () {
+        if (!wanted) return;
+        img.removeAttribute('srcset');
+        img.src = gif;
+      };
+      next.src = gif;
+    }
+    b.hidden = false;
+    b.addEventListener('click', function () { wanted = !wanted; show(); });
+    show();
+  });
+
   // Case study contents: mark the section being read.
   var dots = Array.prototype.slice.call(document.querySelectorAll('[data-dot]'));
   if (dots.length) {
